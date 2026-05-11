@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Obsidian local
+.obsidian/workspace*.json
+.obsidian/cache/
+
+# Secrets
+.env
+*.token

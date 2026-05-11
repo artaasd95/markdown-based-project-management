@@ -1,0 +1,21 @@
+version: 1
+repo: OWNER/REPO_NAME
+sprint: S1
+issues:
+  - id: S1-01
+    title: Initialize base project scaffolding
+    labels:
+      - enhancement
+      - sprint/s1
+    acceptance:
+      - Repository has clear folder structure
+      - README has setup instructions
+
+  - id: S1-02
+    title: Add first end-to-end task flow
+    labels:
+      - enhancement
+      - sprint/s1
+    acceptance:
+      - Task flow can be executed locally
+      - Basic validation exists

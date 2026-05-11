@@ -1,0 +1,18 @@
+version: 1
+kind: concurrent-hub-sync
+projects:
+  - slug: sample-project
+    name: Sample Project
+    tasks:
+      - id: CH-SAMPLE-01
+        title: Review sprint plan alignment
+        status: ongoing
+        track: planning
+        brief: Ensure sprint tasks match current roadmap.
+        labels: []
+      - id: CH-SAMPLE-02
+        title: Close obsolete checklist item
+        status: completed
+        track: cleanup
+        brief: Example completed task for close behavior.
+        labels: []

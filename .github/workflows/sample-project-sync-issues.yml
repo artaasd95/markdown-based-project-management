@@ -1,0 +1,54 @@
+name: Sample Project - sync issues from YAML
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - ".github/workflows/sample-project-sync-issues.yml"
+      - ".github/scripts/sync_issues.py"
+      - "Projects/sample-project/issues/**"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "If true, only print actions"
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: sample-project-issue-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install pyyaml
+
+      - name: Sync issues from YAML
+        env:
+          GH_TOKEN: ${{ secrets.SYNC_ISSUES_TOKEN }}
+          TARGET_REPO: OWNER/REPO_NAME
+        run: |
+          if [ -z "${GH_TOKEN}" ]; then
+            echo "::error::Missing SYNC_ISSUES_TOKEN secret."
+            exit 1
+          fi
+          DRY_RUN=false
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            DRY_RUN=true
+          fi
+          export DRY_RUN
+          python .github/scripts/sync_issues.py Projects/sample-project/issues/sprint-s1.yaml
